@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>مطعم كشري</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--primary: #e74c3c;
+			--primary-dark: #c0392b;
+			--secondary: #f1c40f;
+			--dark: #2c3e50;
+			--muted: #7f8c8d;
+			--bg: #fff5f5;
+			--gradient: linear-gradient(135deg, var(--primary), #e67e22);
+		}
+		
+		/* تحسينات عامة */
+		body {
+			background: var(--bg);
+			background-image: 
+				radial-gradient(circle at 100% 0%, rgba(231, 76, 60, 0.03) 0%, transparent 50%),
+				radial-gradient(circle at 0% 100%, rgba(241, 196, 15, 0.03) 0%, transparent 50%);
+		}
+		
+		.container{max-width:1100px;margin:0 auto;padding:18px}
+		header{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+		.brand{display:flex;align-items:center;gap:12px}
+		.logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,var(--primary),#e74c3c);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+		nav{display:flex;gap:14px;align-items:center}
+		nav a{color:var(--dark);text-decoration:none;font-weight:600}
+		.btn{
+			background:var(--gradient);
+			color:white;
+			padding:10px 14px;
+			border-radius:8px;
+			text-decoration:none;
+			font-weight:700;
+			display:inline-block;
+			transition: all 0.3s ease;
+			border:none;
+			cursor:pointer;
+		}
+		.btn:hover {
+			transform: translateY(-3px) scale(1.02);
+			box-shadow: 
+				0 10px 20px rgba(231, 76, 60, 0.2),
+				0 6px 6px rgba(231, 76, 60, 0.1);
+		}
+		.hero{display:flex;gap:20px;align-items:center;padding:28px 0}
+		.hero .info{flex:1}
+		.hero h1{margin:0 0 8px;font-size:28px}
+		.hero p{margin:0;color:var(--muted)}
+		.order-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+		.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+		.card{
+			backdrop-filter: blur(10px);
+			background: rgba(255, 255, 255, 0.95);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			box-shadow: 
+				0 8px 24px rgba(0,0,0,0.08),
+				0 2px 4px rgba(0,0,0,0.02);
+			transition: transform 0.3s ease;
+		}
+		.card:hover {
+			transform:translateY(-4px);
+		}
+		.menu-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #f0f0f0}
+		.menu-item:last-child{border-bottom:0}
+		.gallery img {
+			width:100%;
+			height:160px;
+			object-fit:cover;
+			border-radius:8px;
+			transform: scale(1.02);
+			margin: -16px -16px 0 -16px;
+			width: calc(100% + 32px);
+			height: 240px;
+			border-radius: 10px 10px 0 0;
+			transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+		}
+		.gallery img:hover {
+			transform: scale(1.1);
+		}
+		.section-title{font-weight:700;margin:0 0 8px}
+		.footer{margin-top:28px;padding:18px 0;border-top:1px solid #eee;color:var(--muted);font-size:14px;text-align:center}
+		.mobile-nav-toggle{display:none;padding:8px;border:1px solid #eee;border-radius:8px;background:white}
+		.back-to-top {
+			position:fixed;
+			bottom:20px;
+			left:20px;
+			padding:12px;
+			border-radius:50%;
+			background:var(--primary);
+			color:white;
+			cursor:pointer;
+			display:none;
+			transition:all 0.3s ease;
+			z-index:999;
+		}
+		.review-card {
+			border-right:4px solid var(--primary);
+			padding-right:12px;
+		}
+		/* تحسينات جديدة */
+		.menu-item {
+			transition: all 0.2s ease;
+			padding: 12px 8px;
+			border-radius: 6px;
+		}
+		.menu-item:hover {
+			background: rgba(231, 76, 60, 0.05);
+			transform: translateX(-4px);
+		}
+		
+		.gallery .card img {
+			transform: scale(1.02);
+			margin: -16px -16px 0 -16px;
+			width: calc(100% + 32px);
+			height: 240px;
+			border-radius: 10px 10px 0 0;
+			transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+		}
+		
+		.gallery .card:hover img {
+			transform: scale(1.1);
+		}
+		
+		/* معرض الصور الكبير */
+		.lightbox {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0,0,0,0.9);
+			display: none;
+			justify-content: center;
+			align-items: center;
+			z-index: 1000;
+		}
+		.lightbox img {
+			max-width: 90%;
+			max-height: 90vh;
+			border-radius: 12px;
+		}
+		.lightbox.active {
+			display: flex;
+		}
+		
+		.menu-image {
+			width: 100%;
+			height: 180px;
+			object-fit: cover;
+			border-radius: 8px;
+			margin-bottom: 12px;
+			transition: transform 0.3s ease;
+			transform: scale(1.02);
+			margin: -16px -16px 16px -16px;
+			width: calc(100% + 32px);
+			height: 200px;
+			border-radius: 10px 10px 0 0;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+		}
+		.menu-image:hover {
+			transform: scale(1.05);
+		}
+		.price-tag {
+			background: var(--gradient);
+			color: white;
+			padding: 6px 12px;
+			border-radius: 20px;
+			font-size: 0.9em;
+			letter-spacing: 0.5px;
+			box-shadow: 0 2px 4px rgba(231, 76, 60, 0.2);
+		}
+		
+		/* تحسينات للتجاوب */
+		@media (max-width: 720px) {
+			header{gap:12px}
+			nav{display:none}
+			.mobile-nav-toggle{display:inline-block}
+			.hero {
+				flex-direction:column;
+			}
+			.hero > div {
+				width:100% !important;
+				max-width:100% !important;
+			}
+			.grid {
+				grid-template-columns: 1fr;
+			}
+			.gallery .card {
+				margin: 0 -18px;
+				border-radius: 0;
+			}
+			
+			.menu-image {
+				height: 160px;
+			}
+			
+			.gallery .card img {
+				height: 200px;
+			}
+		}
+		
+		/* تأثير التحميل */
+		@keyframes fadeIn {
+			from { opacity: 0; transform: translateY(20px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		
+		.card {
+			animation: fadeIn 0.6s ease-out forwards;
+		}
+		
+		.card:nth-child(2) { animation-delay: 0.2s; }
+		.card:nth-child(3) { animation-delay: 0.4s; }
+		.card:nth-child(4) { animation-delay: 0.6s; }
+		
+		/* تأثيرات النص */
+		h1, h2, h3 {
+			background: var(--gradient);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			display: inline-block;
+		}
+	</style>
+	<!-- إضافة Mapbox للخريطة -->
+	<link href="https://api.mapbox.com/mapbox-gl-js/v2.8.2/mapbox-gl.css" rel="stylesheet">
+	<script src="https://api.mapbox.com/mapbox-gl-js/v2.8.2/mapbox-gl.js"></script>
+</head>
+<body>
+	<div class="container">
+		<header>
+			<div class="brand">
+				<div class="logo">كشري</div>
+				<div>
+					<div style="font-weight:700">مطعم كشري</div>
+					<div style="font-size:12px;color:var(--muted)">أصيل، طازج وسريع</div>
+				</div>
+			</div>
+
+			<nav>
+				<a href="#menu">قائمة</a>
+				<a href="#gallery">صور</a>
+				<a href="#hours">مواعيد</a>
+				<a href="#contact">تواصل</a>
+				<a class="btn" href="tel:+2001000000000">اطلب الآن</a>
+			</nav>
+
+			<button class="mobile-nav-toggle" aria-label="إظهار القائمة" onclick="toggleNav()">☰</button>
+		</header>
+
+		<section class="hero">
+			<div class="info">
+				<h1>كشري بيتي بطعم المدينة</h1>
+				<p>مكونات طازجة، بصل مقلي مقرمش، صلصة طماطم مميزة وتتبيلة سرية. التوصيل سريع أو استلام من المحل.</p>
+
+				<div class="order-actions">
+					<a class="btn" href="tel:+2001000000000">اتصال للطلب</a>
+					<a class="btn" href="https://wa.me/2001000000000?text=مرحبًا%20أرغب%20في%20طلب%20كشري" target="_blank" rel="noopener">واتساب للطلب</a>
+					<a class="btn" href="#menu" style="background:#34495e">اطلع على القائمة</a>
+				</div>
+			</div>
+
+			<div style="width:320px;max-width:40%;">
+				<div style="border-radius:12px;overflow:hidden" class="card">
+					<img src="https://images.unsplash.com/photo-1604908177522-6b9b4f6c2c56?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=9b0f512d0b6598df4a2bf345ec24d6f3" alt="كشري" style="width:100%;height:220px;object-fit:cover">
+				</div>
+			</div>
+		</section>
+
+		<section id="menu" style="margin-top:12px">
+			<h2 class="section-title">قائمة الطعام</h2>
+			<div class="grid">
+				<div class="card">
+					<img src="https://i.ibb.co/xSvbQ2k/koshary1.jpg" alt="كشري مصري" class="menu-image" loading="lazy">
+					<h3 style="margin:0 0 6px">أصناف الكشري</h3>
+					<div class="menu-item">
+						<div>كشري صغير</div>
+						<div class="price-tag">20 ج</div>
+					</div>
+					<div class="menu-item">
+						<div>كشري متوسط</div>
+						<div class="price-tag">30 ج</div>
+					</div>
+					<div class="menu-item">
+						<div>
+						 كشري كبير 
+						 <small style="color:var(--muted);display:block">مع بصل زيادة</small>
+						</div>
+						<div class="price-tag">40 ج</div>
+					</div>
+					<div class="menu-item">
+						<div>
+						 كشري سوبر 
+						 <small style="color:var(--muted);display:block">بطاطس + صوص خاص + حمص</small>
+						</div>
+						<div class="price-tag">50 ج</div>
+					</div>
+				</div>
+
+				<div class="card">
+					<img src="https://i.ibb.co/z7LHFx4/hawawshi1.jpg" alt="حواوشي طازج" class="menu-image" loading="lazy">
+					<h3 style="margin:0 0 6px">حواوشي طازج</h3>
+					<div class="menu-item">
+						<div>حواوشي صغير</div>
+						<div class="price-tag">25 ج</div>
+					</div>
+					<div class="menu-item">
+						<div>حواوشي كبير</div>
+						<div class="price-tag">35 ج</div>
+					</div>
+					<div class="menu-item">
+						<div>
+						 حواوشي سوبر
+						 <small style="color:var(--muted);display:block">لحم دابل + جبنة</small>
+						</div>
+						<div class="price-tag">45 ج</div>
+					</div>
+				</div>
+
+				<div class="card">
+					<img src="https://i.ibb.co/CVkV4cH/additions.jpg" alt="إضافات" class="menu-image" loading="lazy">
+					<h3 style="margin:0 0 6px">إضافات</h3>
+					<div class="menu-item"><div>صلصة زيادة</div><div>2 ج</div></div>
+					<div class="menu-item"><div>حمص</div><div>5 ج</div></div>
+					<div class="menu-item"><div>بصل مقلي إضافي</div><div>5 ج</div></div>
+					<div class="menu-item"><div>مخلل</div><div>3 ج</div></div>
+				</div>
+
+				<div class="card">
+					<img src="https://i.ibb.co/09BW4yw/drinks.jpg" alt="مشروبات" class="menu-image" loading="lazy">
+					<h3 style="margin:0 0 6px">مشروبات</h3>
+					<div class="menu-item"><div>شاي</div><div>5 ج</div></div>
+					<div class="menu-item"><div>مشروب غازي</div><div>8 ج</div></div>
+					<div class="menu-item"><div>عصير طبيعي</div><div>12 ج</div></div>
+				</div>
+			</div>
+		</section>
+
+		<section id="gallery" style="margin-top:18px">
+			<h2 class="section-title">صور من المطعم</h2>
+			<div class="grid gallery">
+				<div class="card"><img loading="lazy" src="https://i.ibb.co/9g9yg8b/koshary.jpg" alt="كشري مصري تقليدي"></div>
+				<div class="card"><img loading="lazy" src="https://i.ibb.co/Jp1BtXS/hawawshi.jpg" alt="حواوشي طازج"></div>
+				<div class="card"><img loading="lazy" src="https://i.ibb.co/YX7Lx4Y/koshary2.jpg" alt="طبق كشري خاص"></div>
+				<div class="card"><img loading="lazy" src="https://i.ibb.co/VJn4mwL/hawawshi2.jpg" alt="حواوشي مشوي"></div>
+				<div class="card"><img loading="lazy" src="https://i.ibb.co/M6YyXfk/sauce.jpg" alt="صلصة الكشري المميزة"></div>
+				<div class="card"><img loading="lazy" src="https://i.ibb.co/Nx0BGZh/shop.jpg" alt="صورة المطعم"></div>
+			</div>
+		</section>
+
+		<section id="hours" style="margin-top:18px">
+			<h2 class="section-title">مواعيد العمل</h2>
+			<div class="card" style="display:inline-block">
+				<div>الاثنين - السبت: 10:00 صباحًا - 11:00 مساءً</div>
+				<div>الأحد: 10:00 صباحًا - 10:00 مساءً</div>
+				<div style="margin-top:6px;color:var(--muted)">يتم تحضير الطلبات الطازجة عند استلامها</div>
+			</div>
+		</section>
+
+		<!-- إضافة قسم التقييمات قبل Footer -->
+		<section id="reviews" style="margin-top:28px">
+			<h2 class="section-title">آراء العملاء</h2>
+			<div class="grid">
+				<div class="card review-card">
+					<div style="font-weight:700">أحمد محمد</div>
+					<div style="color:gold">⭐⭐⭐⭐⭐</div>
+					<p style="color:var(--muted)">أفضل كشري في المنطقة، الصلصة مميزة جداً والبصل المقرمش رائع!</p>
+				</div>
+				<div class="card review-card">
+					<div style="font-weight:700">سارة أحمد</div>
+					<div style="color:gold">⭐⭐⭐⭐⭐</div>
+					<p style="color:var(--muted)">خدمة سريعة وطعم مميز. التوصيل دائماً في الموعد المحدد</p>
+				</div>
+				<div class="card review-card">
+					<div style="font-weight:700">محمود علي</div>
+					<div style="color:gold">⭐⭐⭐⭐</div>
+					<p style="color:var(--muted)">المكان نظيف والطعم رائع. أتمنى لو كان هناك المزيد من الإضافات</p>
+				</div>
+			</div>
+		</section>
+
+		<button class="back-to-top" onclick="scrollToTop()" aria-label="العودة للأعلى">↑</button>
+
+		<div class="footer">
+			<div>© <span id="year"></span> مطعم كشري — جاهز لخدمتك</div>
+		</div>
+	</div>
+
+	<!-- إضافة معرض الصور الكبير -->
+	<div class="lightbox" onclick="this.classList.remove('active')">
+		<img src="" alt="صورة كبيرة">
+	</div>
+
+	<script>
+		function toggleNav(){
+			const nav = document.querySelector('nav');
+			if(!nav) return;
+			nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+			nav.style.flexDirection = 'column';
+			nav.style.gap = '10px';
+			nav.style.position = 'absolute';
+			nav.style.right = '18px';
+			nav.style.top = '72px';
+			nav.style.background = 'white';
+			nav.style.padding = '12px';
+			nav.style.boxShadow = '0 6px 18px rgba(0,0,0,0.08)';
+		}
+		document.getElementById('year').textContent = new Date().getFullYear();
+		// Smooth scrolling for internal links
+		document.querySelectorAll('a[href^="#"]').forEach(a=>{
+			a.addEventListener('click', e=>{
+				e.preventDefault();
+				const target = document.querySelector(a.getAttribute('href'));
+				if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+			});
+		});
+
+		// زر العودة للأعلى
+		const backToTop = document.querySelector('.back-to-top');
+		window.onscroll = function() {
+			if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+				backToTop.style.display = "block";
+			} else {
+				backToTop.style.display = "none";
+			}
+		}
+
+		function scrollToTop() {
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+
+		// معرض الصور الكبير
+		document.querySelectorAll('.gallery img').forEach(img => {
+			img.addEventListener('click', function() {
+				const lightbox = document.querySelector('.lightbox');
+				const lightboxImg = lightbox.querySelector('img');
+				lightboxImg.src = this.src;
+				lightbox.classList.add('active');
+			});
+		});
+
+		// تحسين تحميل الصور
+		document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+			img.setAttribute('loading', 'lazy');
+			img.setAttribute('decoding', 'async');
+		});
+
+		// إضافة خريطة تفاعلية
+		mapboxgl.accessToken = 'your_mapbox_token';
+		const map = new mapboxgl.Map({
+			container: 'map',
+			style: 'mapbox://styles/mapbox/streets-v11',
+			center: [31.2357, 30.0444], // القاهرة
+			zoom: 15
+		});
+		
+		// إضافة علامة على الخريطة
+		new mapboxgl.Marker()
+			.setLngLat([31.2357, 30.0444])
+			.addTo(map);
+
+		// تحسين تجربة التمرير
+		const scrollOptions = {
+			behavior: 'smooth',
+			block: 'start',
+			inline: 'nearest'
+		};
+
+		document.querySelectorAll('a[href^="#"]').forEach(a => {
+			a.addEventListener('click', e => {
+				e.preventDefault();
+				const target = document.querySelector(a.getAttribute('href'));
+				if(target) target.scrollIntoView(scrollOptions);
+			});
+		});
+	</script>
+</body>
+</html>
